@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실손보험 자기부담금(1~5세대)·연말정산 의료비 세액공제 계산기 | 생활계산소</title>
+<meta name="description" content="1세대부터 5세대까지 실손보험 자기부담금과 예상 보험금을 계산합니다. 총급여 3% 문턱을 반영한 연말정산 의료비 세액공제(일반 15%, 난임 30%, 미숙아 20%)도 함께.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tradrock.github.io/medical-tax.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="실손보험 자기부담금·연말정산 의료비 세액공제 계산기">
+<meta property="og:description" content="세대별 실손 자기부담률과 통원 최소 공제금액, 총급여 3% 초과분 의료비 세액공제를 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://tradrock.github.io/medical-tax.html">
+<meta property="og:image" content="https://tradrock.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#135e63">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://tradrock.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실손보험·의료비 계산기", "item": "https://tradrock.github.io/medical-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "4세대 실손보험 자기부담률은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "급여는 20%, 비급여는 30%입니다. 통원할 때는 급여는 20%와 병·의원 1만원(종합·상급 2만원) 중 큰 금액, 비급여는 30%와 3만원 중 큰 금액을 공제합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "의료비 세액공제 3% 문턱은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "총급여의 3%를 넘는 의료비만 공제 대상이 됩니다. 총급여 5,000만원이면 150만원을 넘는 의료비부터 15%를 세액공제합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "난임시술비는 얼마나 공제되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "난임시술비는 다른 의료비와 달리 30%의 공제율이 적용됩니다. 미숙아·선천성이상아 의료비는 20%입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">계</span>생활계산소</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="2027-holiday.html">2027 공휴일·연차</a>
+      <a href="salary-finance.html">연봉·금융</a>
+      <a href="car-cost.html">자동차</a>
+      <a href="medical-tax.html" aria-current="page">의료비·실손</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="index.html">홈</a> › 의료비·실손</p>
+      <h1>실손보험 자기부담금 & 연말정산 의료비 세액공제 계산기</h1>
+      <p>병원비 영수증을 들고 “얼마 돌려받지?”를 계산하는 화면입니다. 내 실손보험 세대를 고르면 자기부담금과 예상 보험금이, 총급여를 넣으면 연말정산에서 돌려받을 세액공제가 나옵니다.</p>
+    </div>
+
+    <section class="panel">
+      <h2>① 실손보험 자기부담금</h2>
+      <form class="calc" id="sil-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="sil-gen">내 실손보험 세대</label>
+            <select id="sil-gen">
+              <option value="g1">1세대 (2009년 9월 이전)</option>
+              <option value="g2a">2세대 선택형Ⅰ (10%, 2009.10~2015.8)</option>
+              <option value="g2b">2세대 표준형 (20%, 2013.1~2017.3)</option>
+              <option value="g2c">2세대 선택형Ⅱ (급여 10%·비급여 20%)</option>
+              <option value="g3a">3세대 표준형 (급여·비급여 20%, 2017.4~2021.6)</option>
+              <option value="g3b">3세대 선택형Ⅱ (급여 10%·비급여 20%)</option>
+              <option value="g4" selected>4세대 (급여 20%·비급여 30%, 2021.7~2026.5.5)</option>
+              <option value="g5">5세대 (2026.5.6 이후, 급여 20%·중증 30%·비중증 50%)</option>
+            </select>
+            <span class="hint">보험증권의 최초 계약일로 확인합니다. 재가입했다면 약관 개정일을 보세요.</span>
+          </div>
+          <div class="field">
+            <label for="sil-kind">입원 / 통원</label>
+            <select id="sil-kind">
+              <option value="outpatient" selected>통원 (외래)</option>
+              <option value="inpatient">입원</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sil-level">병원 종류</label>
+            <select id="sil-level">
+              <option value="clinic" selected>의원·병원 (1만원 기준)</option>
+              <option value="hospital">종합병원 (1만 5천원 기준)</option>
+              <option value="tertiary">상급종합병원 (2만원 기준)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sil-gh-rate">건강보험 본인부담률 (5세대 전용)</label>
+            <div class="input-wrap"><input type="number" id="sil-gh-rate" value="30" min="0" max="100" step="1"><span class="unit">%</span></div>
+            <span class="hint">5세대 급여 통원은 20%·건보 본인부담률·최소 공제금액 중 가장 큰 금액을 공제합니다.</span>
+          </div>
+          <div class="field">
+            <label for="sil-covered">내가 낸 급여 본인부담금</label>
+            <div class="input-wrap"><input type="number" id="sil-covered" value="5" min="0" step="1"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="sil-uncovered">내가 낸 비급여 진료비</label>
+            <div class="input-wrap"><input type="number" id="sil-uncovered" value="20" min="0" step="1"><span class="unit">만원</span></div>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="sil-severe"> 5세대 중증 비급여(산정특례 대상 질환: 암·뇌혈관·심장·희귀난치 등)</label>
+        <div class="btn-row"><button class="btn" type="submit">자기부담금 계산</button></div>
+        <div class="result" id="sil-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 중단) -->
+      광고 영역
+    </aside>
+
+    <section class="panel">
+      <h2>② 연말정산 의료비 세액공제</h2>
+      <form class="calc" id="med-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="med-gross">총급여</label>
+            <div class="input-wrap"><input type="number" id="med-gross" value="5000" min="0" step="100"><span class="unit">만원</span></div>
+            <span class="hint">연간 근로소득에서 비과세를 뺀 금액. 3%가 공제 문턱입니다.</span>
+          </div>
+          <div class="field">
+            <label for="med-general">일반 의료비</label>
+            <div class="input-wrap"><input type="number" id="med-general" value="200" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">본인·부양가족이 낸 병원비·약값·보청기 등</span>
+          </div>
+          <div class="field">
+            <label for="med-infertility">난임시술비</label>
+            <div class="input-wrap"><input type="number" id="med-infertility" value="0" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">공제율 30%</span>
+          </div>
+          <div class="field">
+            <label for="med-premature">미숙아·선천성이상아 의료비</label>
+            <div class="input-wrap"><input type="number" id="med-premature" value="0" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">공제율 20%</span>
+          </div>
+          <div class="field">
+            <label for="med-glasses">안경·콘택트렌즈</label>
+            <div class="input-wrap"><input type="number" id="med-glasses" value="0" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">1인당 50만원 한도</span>
+          </div>
+          <div class="field">
+            <label for="med-postpartum">산후조리원비</label>
+            <div class="input-wrap"><input type="number" id="med-postpartum" value="0" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">200만원 한도</span>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">세액공제 계산</button></div>
+        <div class="result" id="med-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <article>
+      <h2>실손보험은 세대마다 자기부담 구조가 다릅니다</h2>
+      <p>실손의료보험은 판매 시기에 따라 1세대부터 5세대까지 나뉘고, 세대가 올라갈수록 내가 내는 몫이 커지는 방향으로 바뀌었습니다. 같은 병원비 10만원을 냈어도 세대에 따라 돌려받는 금액이 크게 달라집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>세대별 자기부담률과 통원 최소 공제금액</caption>
+          <thead><tr><th>세대</th><th>판매 시기</th><th class="num">급여</th><th class="num">비급여</th><th>통원 최소 공제</th></tr></thead>
+          <tbody>
+            <tr><td>1세대</td><td>~2009.9</td><td class="num">0%</td><td class="num">0%</td><td>5,000원 정액(생보사 20%)</td></tr>
+            <tr><td>2세대</td><td>2009.10~2017.3</td><td class="num">10~20%</td><td class="num">10~20%</td><td>의원 1만·병원 1.5만·상급 2만</td></tr>
+            <tr><td>3세대</td><td>2017.4~2021.6</td><td class="num">10~20%</td><td class="num">20%</td><td>의원 1만·병원 1.5만·상급 2만</td></tr>
+            <tr><td>4세대</td><td>2021.7~2026.5.5</td><td class="num">20%</td><td class="num">30%</td><td>급여 1만~2만, 비급여 3만</td></tr>
+            <tr><td>5세대</td><td>2026.5.6~</td><td class="num">20%</td><td class="num">중증 30%·비중증 50%</td><td>급여 1만~2만, 중증 3만, 비중증 5만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>통원은 ‘병원비 × 자기부담률’과 ‘최소 공제금액’ 중 큰 금액을 뺀 나머지를 보험금으로 받습니다. 그래서 진료비가 적을 때는 비율이 아니라 정액이 적용되어, 4세대에서 급여 본인부담금이 8,000원이면 1만원을 공제하므로 보험금은 0원입니다.</p>
+
+      <h3>4세대와 5세대의 차이</h3>
+      <p>2026년 5월 6일부터 판매된 5세대는 급여 통원 자기부담을 건강보험 본인부담률과 연동하고, 비급여를 중증과 비중증으로 나눴습니다. 산정특례 대상 질환(암·뇌혈관·심장·희귀난치 등)의 비급여는 30%로 4세대와 같지만, 그 밖의 비급여는 50%(최소 5만원)로 크게 올라갑니다. 도수치료·비급여 주사·비급여 MRI는 5세대 비중증 특약에서 보장하지 않습니다.</p>
+
+      <h2>연말정산 의료비, 3%를 넘겨야 돌려받습니다</h2>
+      <p>의료비 세액공제는 총급여의 3%를 초과하는 의료비에만 적용됩니다. 총급여 5,000만원이라면 150만원까지는 공제 대상이 아니고, 150만원을 넘는 금액의 15%를 세금에서 빼 줍니다. 병원비 200만원을 냈다면 공제 대상은 50만원, 세액공제는 7만 5,000원입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>의료비 종류별 공제율과 한도</caption>
+          <thead><tr><th>항목</th><th class="num">공제율</th><th>한도</th></tr></thead>
+          <tbody>
+            <tr><td>일반 의료비(본인·부양가족)</td><td class="num">15%</td><td>한도 없음</td></tr>
+            <tr><td>난임시술비</td><td class="num">30%</td><td>한도 없음</td></tr>
+            <tr><td>미숙아·선천성이상아 의료비</td><td class="num">20%</td><td>한도 없음</td></tr>
+            <tr><td>안경·콘택트렌즈</td><td class="num">15%</td><td>1인당 50만원</td></tr>
+            <tr><td>산후조리원비</td><td class="num">15%</td><td>200만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">의료비 세액공제는 부양가족의 의료비를 합쳐서 계산할 수 있습니다. 다만 부양가족의 소득·나이 요건(기본공제 대상 여부)을 갖춰야 하고, 실손보험금으로 돌려받은 금액은 의료비에서 빼야 합니다. 국세청 홈택스의 ‘의료비 자료 조회’에서 병원이 신고한 금액을 확인할 수 있습니다.</p>
+
+      <h2>실손 청구, 이렇게 준비하세요</h2>
+      <ol>
+        <li><strong>진료비 영수증과 세부내역서</strong> — 급여와 비급여가 구분된 세부내역서가 있어야 자기부담금을 계산할 수 있습니다.</li>
+        <li><strong>청구 기한 3년</strong> — 진료일로부터 3년이 지나면 청구할 수 없습니다.</li>
+        <li><strong>중복 가입 확인</strong> — 실손보험이 두 개면 보험금을 비율로 나눠 지급합니다. 한쪽만 청구하면 나머지를 받지 못할 수 있습니다.</li>
+        <li><strong>연간 자기부담 상한</strong> — 4·5세대 급여 입원은 자기부담이 연 200만원을 넘으면 초과분을 보상합니다.</li>
+      </ol>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>내 실손보험이 몇 세대인지 어떻게 알 수 있나요?</summary>
+          <p>보험증권의 최초 계약일로 구분합니다. 2009년 9월 이전이 1세대, 2009년 10월~2017년 3월이 2세대, 2017년 4월~2021년 6월이 3세대, 2021년 7월~2026년 5월 5일이 4세대, 2026년 5월 6일 이후가 5세대입니다. 보험사 앱이나 고객센터, ‘내보험다보여’에서 확인할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>비급여 도수치료는 얼마나 돌려받나요?</summary>
+          <p>3세대는 3대 비급여 특약에서 30%와 2만원 중 큰 금액을 공제하고, 4세대는 30%와 3만원 중 큰 금액을 공제합니다. 특약에 가입하지 않았다면 보장되지 않습니다. 연간 한도는 도수·체외충격파·증식치료 350만원·50회, 비급여 주사 250만원·50회, 비급여 MRI 300만원입니다.</p>
+        </details>
+        <details>
+          <summary>치과 치료도 의료비 세액공제가 되나요?</summary>
+          <p>됩니다. 치과 치료비, 한방 치료비, 보청기, 의사 처방을 받은 안경·렌즈도 공제 대상입니다. 미용 목적의 성형수술과 건강증진 목적의 비용은 제외됩니다.</p>
+        </details>
+        <details>
+          <summary>실손보험금을 받으면 의료비 공제가 줄어드나요?</summary>
+          <p>네. 실제로 부담한 의료비만 공제 대상이므로, 실손보험금으로 보전받은 금액은 의료비에서 빼야 합니다. 다만 본인부담금과 보험금을 합쳐 신고하는 방식은 국세청 안내를 따르세요.</p>
+        </details>
+      </div>
+
+      <h2>자료 출처</h2>
+      <ul>
+        <li>금융위원회·금융감독원, 제4세대 실손의료보험 출시 보도자료 (2021.6.29.)</li>
+        <li>금융위원회, 실손의료보험 표준약관 개정 (2026.5.6. 시행) — 5세대 자기부담 구조</li>
+        <li>「소득세법」 제59조의4(특별세액공제) — 의료비 세액공제 15%·30%·20%, 안경 50만원·산후조리원 200만원 한도</li>
+        <li>국세청 연말정산 안내 (2026년 귀속)</li>
+      </ul>
+      <ul class="related">
+        <li><a href="salary-finance.html">💰 연봉 실수령액 계산</a></li>
+        <li><a href="car-cost.html">🚗 자동차세 계산</a></li>
+        <li><a href="2027-holiday.html">📅 2027 공휴일·연차</a></li>
+      </ul>
+    </article>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 하단) -->
+      광고 영역
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>생활계산소</strong>
+      <p style="margin:0">돈과 시간에 관한 생활 계산을 한곳에 모은 무료 도구 모음입니다. 근거 법령과 기준일을 함께 표시합니다.</p>
+    </div>
+    <div>
+      <strong>계산기</strong>
+      <ul>
+        <li><a href="2027-holiday.html">2027년 공휴일·연차</a></li>
+        <li><a href="salary-finance.html">연봉 실수령액·금융</a></li>
+        <li><a href="car-cost.html">자동차 취득세·자동차세</a></li>
+        <li><a href="medical-tax.html">실손보험·의료비</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>안내</strong>
+      <ul>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="sitemap.xml">사이트맵</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 생활계산소. 기준일 2026년 12월 17일.</span>
+    <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+  </div>
+</footer>
+
+<script src="assets/js/medical.js" defer></script>
+</body>
+</html>

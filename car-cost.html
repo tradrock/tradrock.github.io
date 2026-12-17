@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차 취득세·자동차세·유류비 계산기 2026 | 생활계산소</title>
+<meta name="description" content="차량 가격으로 취득세(승용 7%, 경차 4%)와 경차·전기차 감면, 공채 부담을 계산합니다. 배기량별 자동차세와 1월 연납 5% 공제, 주행거리 기준 유류비와 할부금까지 한 번에.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tradrock.github.io/car-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="자동차 취득세·자동차세·유류비 계산기">
+<meta property="og:description" content="취득세 7%·경차 4%, 배기량별 자동차세, 1월 연납 공제, 유류비와 할부금을 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://tradrock.github.io/car-cost.html">
+<meta property="og:image" content="https://tradrock.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#135e63">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://tradrock.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "자동차 취득세·자동차세 계산기", "item": "https://tradrock.github.io/car-cost.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "자동차 취득세에 지방교육세도 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "붙지 않습니다. 지방세법 제150조 제1호가 자동차 취득을 지방교육세 납세의무에서 제외합니다. 비영업용 승용차는 7%만 냅니다. 지방교육세는 보유 단계의 자동차세에 30%로 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "경차 취득세 감면은 언제까지인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 12월 31일 취득분까지입니다. 취득세액이 75만원 이하면 전액 면제되고, 넘으면 75만원을 빼 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차세 연납하면 얼마나 아끼나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1월에 연납하면 2월부터 12월까지 남은 기간에 대해 5%가 공제되어, 연세액의 약 4.6%를 아낄 수 있습니다. 연세액 30만원이면 약 1만 3,700원입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">계</span>생활계산소</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="2027-holiday.html">2027 공휴일·연차</a>
+      <a href="salary-finance.html">연봉·금융</a>
+      <a href="car-cost.html" aria-current="page">자동차</a>
+      <a href="medical-tax.html">의료비·실손</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="index.html">홈</a> › 자동차</p>
+      <h1>자동차 취득세·자동차세·유류비 계산기</h1>
+      <p>차를 사기 전에 드는 세금과 산 뒤에 매년 내는 세금을 따로 계산합니다. 차량 가격과 차종만 넣으면 취득세와 공채 부담이, 배기량을 넣으면 자동차세와 연납 공제액이 나옵니다.</p>
+    </div>
+
+    <section class="panel">
+      <h2>① 취득세 (등록할 때)</h2>
+      <form class="calc" id="acq-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="acq-price">차량 가격 (부가세 포함)</label>
+            <div class="input-wrap"><input type="number" id="acq-price" value="3500" min="0" step="10"><span class="unit">만원</span></div>
+            <span class="hint">견적서의 총액(공급가액+부가세). 출고가 기준입니다.</span>
+          </div>
+          <div class="field">
+            <label for="acq-type">차종·용도</label>
+            <select id="acq-type">
+              <option value="passenger" selected>비영업용 승용 (7%)</option>
+              <option value="compact">경차 (4%, 75만원 감면)</option>
+              <option value="van">비영업용 승합·화물 (5%)</option>
+              <option value="commercial">영업용 (4%)</option>
+              <option value="ev">전기차 승용 (7%, 140만원 감면)</option>
+              <option value="hydrogen">수소차 승용 (7%, 140만원 감면)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="acq-bond-rate">공채 매입률</label>
+            <div class="input-wrap"><input type="number" id="acq-bond-rate" value="12" min="0" max="30" step="0.5"><span class="unit">%</span></div>
+            <span class="hint">과세표준 대비. 예: 서울 1,600~2,000cc 12%, 2,000cc 이상 20%, 다목적형 5%.</span>
+          </div>
+          <div class="field">
+            <label for="acq-bond-discount">공채 즉시매도 할인율</label>
+            <div class="input-wrap"><input type="number" id="acq-bond-discount" value="10" min="0" max="100" step="0.5"><span class="unit">%</span></div>
+            <span class="hint">매일 달라집니다. 실제 부담은 액면가 × 할인율입니다.</span>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">취득세 계산</button></div>
+        <div class="result" id="acq-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 중단) -->
+      광고 영역
+    </aside>
+
+    <section class="panel">
+      <h2>② 자동차세 (매년 6월·12월)</h2>
+      <form class="calc" id="tax-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="tax-cc">배기량</label>
+            <div class="input-wrap"><input type="number" id="tax-cc" value="1998" min="0" max="10000" step="1"><span class="unit">cc</span></div>
+          </div>
+          <div class="field">
+            <label for="tax-age">차령 (등록 후 경과 연수)</label>
+            <div class="input-wrap"><input type="number" id="tax-age" value="0" min="0" max="30" step="1"><span class="unit">년</span></div>
+            <span class="hint">3년째부터 매년 5% 경감, 최대 50%.</span>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">자동차세 계산</button></div>
+        <div class="result" id="tax-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>③ 유류비</h2>
+      <form class="calc" id="fuel-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fuel-km">월 주행거리</label>
+            <div class="input-wrap"><input type="number" id="fuel-km" value="1200" min="0" step="10"><span class="unit">km</span></div>
+          </div>
+          <div class="field">
+            <label for="fuel-eff">연비</label>
+            <div class="input-wrap"><input type="number" id="fuel-eff" value="13.5" min="1" max="60" step="0.1"><span class="unit">km/L</span></div>
+          </div>
+          <div class="field">
+            <label for="fuel-price">유가</label>
+            <div class="input-wrap"><input type="number" id="fuel-price" value="1650" min="0" step="10"><span class="unit">원/L</span></div>
+            <span class="hint">휘발유·경유·LPG 중 실제 주유 단가를 넣으세요.</span>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">유류비 계산</button></div>
+        <div class="result" id="fuel-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>④ 할부금</h2>
+      <form class="calc" id="ins-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="ins-price">차량 가격</label>
+            <div class="input-wrap"><input type="number" id="ins-price" value="3500" min="0" step="10"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="ins-down">선수금(다운페이)</label>
+            <div class="input-wrap"><input type="number" id="ins-down" value="700" min="0" step="10"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="ins-months">할부 기간</label>
+            <div class="input-wrap"><input type="number" id="ins-months" value="60" min="1" max="120" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="field">
+            <label for="ins-rate">할부 금리(연)</label>
+            <div class="input-wrap"><input type="number" id="ins-rate" value="5.9" min="0" max="30" step="0.1"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">할부금 계산</button></div>
+        <div class="result" id="ins-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <article>
+      <h2>취득세는 차값의 7%, 그런데 왜 계산이 다르게 보일까</h2>
+      <p>자동차 취득세의 과세표준은 <strong>부가세를 뺀 공급가액</strong>입니다. 견적서 금액이 부가세 포함 3,500만원이라면 공급가액은 3,181만 8,181원이고, 여기에 7%를 곱한 222만 7,270원이 취득세입니다. 차값에 바로 7%를 곱한 245만원과 22만원쯤 차이가 납니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>차종·용도별 취득세율 (지방세법 제12조)</caption>
+          <thead><tr><th>구분</th><th class="num">세율</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>비영업용 승용자동차</td><td class="num">7%</td><td>개인 승용차의 기본 세율</td></tr>
+            <tr><td>경차(비영업용 승용)</td><td class="num">4%</td><td>75만원까지 감면 (2027.12.31. 취득분까지)</td></tr>
+            <tr><td>비영업용 승합·화물</td><td class="num">5%</td><td>경형 승합·화물은 전액 면제</td></tr>
+            <tr><td>영업용</td><td class="num">4%</td><td>택시·렌터카·화물운송 등</td></tr>
+            <tr><td>이륜차 125cc 이하</td><td class="num">2%</td><td>최고정격출력 12kW 이하 포함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">자동차 취득에는 <strong>지방교육세와 농어촌특별세가 붙지 않습니다</strong>(지방세법 제150조 제1호, 농어촌특별세법 제4조). 취득세 7%에 교육세를 더해 안내하는 자료가 있지만 조문과 맞지 않습니다. 대신 등록할 때 지방자치단체 공채(서울은 도시철도채권)를 사야 하고, 보통 그 자리에서 되팔아 할인 비용만 부담합니다.</p>
+
+      <h2>경차·전기차 감면, 겹쳐 받을 수 없습니다</h2>
+      <p class="note warn">전기차 취득세 감면(140만원)은 <strong>2026년 12월 31일 취득분까지</strong>입니다. 2027년에 등록하는 전기차는 감면 연장 여부를 반드시 확인하세요. 수소차는 2027년 12월 31일까지, 경차는 2027년 12월 31일까지 적용됩니다.</p>
+      <p>경차는 취득세율이 4%로 낮은 데다 취득세액 75만원까지 감면됩니다. 공급가액 1,875만원까지는 취득세가 전액 면제되는 셈입니다. 전기차는 140만원까지 감면되는데, 전기 경차처럼 두 감면이 겹치면 <strong>감면액이 큰 하나만</strong> 적용됩니다(지방세특례제한법 제180조).</p>
+      <ul>
+        <li>경차 1,650만원 → 공급가액 1,500만원, 취득세 60만원 → 전액 면제</li>
+        <li>경차 2,200만원 → 취득세 80만원 → 75만원 감면, 5만원 납부</li>
+        <li>전기차 5,500만원 → 취득세 350만원 → 140만원 감면, 210만원 납부 (2026.12.31. 취득분까지)</li>
+      </ul>
+
+      <h2>자동차세, 배기량과 차령으로 정해집니다</h2>
+      <p>비영업용 승용차의 자동차세는 배기량 1cc당 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원입니다. 여기에 지방교육세 30%가 붙습니다. 1,998cc 차량이라면 399,600원 + 119,880원 = 519,480원이 1년 세액입니다.</p>
+      <p>차령 3년째부터는 매년 5%씩 경감되어 최대 50%까지 줄어듭니다. 5년 된 1,998cc 차량은 15% 경감되어 339,660원 + 101,898원 = 441,558원이 됩니다.</p>
+      <h3>1월 연납이 유리한 이유</h3>
+      <p>자동차세는 6월과 12월에 두 번 나뉘어 부과되지만, 1월에 한꺼번에 내면 2월~12월분에 대해 5%를 공제받습니다. 연세액의 약 4.6%를 아끼는 효과이고, 연세액 50만원이면 2만 2,800원 정도입니다. 위택스나 스마트위택스에서 신청하며, 자동이체는 되지 않습니다.</p>
+
+      <h2>유류비, 연비보다 주행거리가 더 크게 작용합니다</h2>
+      <p>월 1,200km를 연비 13.5km/L 차로 달리고 유가가 1,650원이라면 한 달에 약 88.9L, 14만 6,700원을 주유합니다. 1km당 122원꼴입니다. 주행거리가 두 배가 되면 유류비도 두 배가 되므로, 차를 바꿀 때 연비 2km/L 차이는 월 1,200km 기준 1만 9,000원 정도의 차이를 만듭니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>중고차를 사면 취득세는 얼마인가요?</summary>
+          <p>중고차는 시가표준액과 실제 거래가격 중 큰 금액이 과세표준입니다. 이 계산기의 차량 가격 칸에 그 금액을 넣으면 같은 세율로 계산됩니다. 이전등록 비용과 공채는 지역 조례에 따라 다릅니다.</p>
+        </details>
+        <details>
+          <summary>전기차 자동차세는 어떻게 계산하나요?</summary>
+          <p>전기차는 배기량이 없어 승용차 cc 기준이 적용되지 않고, 지방세법상 '그 밖의 승용자동차'로 연 10만원 정액(지방교육세 포함 13만원)이 부과되는 경우가 일반적입니다. 감면 규정은 연도별로 바뀌므로 등록 지자체에 확인하세요.</p>
+        </details>
+        <details>
+          <summary>자동차세를 못 내면 어떻게 되나요?</summary>
+          <p>납부기한이 지나면 3%의 납부지연가산세가 붙고, 매달 0.75%씩 늘어납니다(최대 60개월). 장기 체납하면 번호판 영치 대상이 됩니다.</p>
+        </details>
+      </div>
+
+      <h2>자료 출처</h2>
+      <ul>
+        <li>「지방세법」 제12조(차량 취득세율)·제127조(자동차세율)·제150조(지방교육세)</li>
+        <li>「지방세특례제한법」 제66조(전기·수소차)·제67조(경형자동차)·제180조(중복 감면 배제)</li>
+        <li>행정안전부, 자동차세 연납 안내 (2026.1.) — 2월~12월분 5% 공제</li>
+        <li>「도시철도법 시행령」 별표 2, 서울특별시 도시철도공채 조례 제3조</li>
+      </ul>
+      <ul class="related">
+        <li><a href="salary-finance.html">💰 연봉 실수령액 계산</a></li>
+        <li><a href="medical-tax.html">🏥 실손보험 자기부담금</a></li>
+        <li><a href="2027-holiday.html">📅 2027 공휴일·연차</a></li>
+      </ul>
+    </article>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 하단) -->
+      광고 영역
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>생활계산소</strong>
+      <p style="margin:0">돈과 시간에 관한 생활 계산을 한곳에 모은 무료 도구 모음입니다. 근거 법령과 기준일을 함께 표시합니다.</p>
+    </div>
+    <div>
+      <strong>계산기</strong>
+      <ul>
+        <li><a href="2027-holiday.html">2027년 공휴일·연차</a></li>
+        <li><a href="salary-finance.html">연봉 실수령액·금융</a></li>
+        <li><a href="car-cost.html">자동차 취득세·자동차세</a></li>
+        <li><a href="medical-tax.html">실손보험·의료비</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>안내</strong>
+      <ul>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="sitemap.xml">사이트맵</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 생활계산소. 기준일 2026년 12월 17일.</span>
+    <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+  </div>
+</footer>
+
+<script src="assets/js/salary.js" defer></script>
+<script src="assets/js/car.js" defer></script>
+</body>
+</html>

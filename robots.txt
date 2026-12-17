@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 사이트맵 위치
+Sitemap: https://tradrock.github.io/sitemap.xml

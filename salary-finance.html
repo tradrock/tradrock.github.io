@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연봉 실수령액 계산기 2026·2027 | 4대보험·소득세 반영 | 생활계산소</title>
+<meta name="description" content="연봉을 넣으면 4대보험과 소득세를 반영한 월 실수령액을 계산합니다. 2027년 국민연금 5.0%·건강보험 3.595%·장기요양 13.90% 기준. 예적금 세후 이자와 대출 상환액도 함께 계산하세요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tradrock.github.io/salary-finance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="연봉 실수령액 계산기 2026·2027">
+<meta property="og:description" content="4대보험·소득세 반영 월 실수령액, 예적금 세후 이자, 원리금균등·원금균등·만기일시 대출 상환액을 한 번에 계산합니다.">
+<meta property="og:url" content="https://tradrock.github.io/salary-finance.html">
+<meta property="og:image" content="https://tradrock.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#135e63">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://tradrock.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "연봉 실수령액·금융 계산기", "item": "https://tradrock.github.io/salary-finance.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 4대보험 근로자 부담률은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국민연금 5.0%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.90%, 고용보험 0.9%입니다. 2026년보다 국민연금이 0.25%포인트, 장기요양이 0.76%포인트 오릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "예금 이자에 붙는 세금은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반 과세는 이자소득세 14%와 지방소득세 1.4%를 합쳐 15.4%입니다. 비과세 상품은 0%, 세금우대는 9.5%를 적용합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">계</span>생활계산소</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="2027-holiday.html">2027 공휴일·연차</a>
+      <a href="salary-finance.html" aria-current="page">연봉·금융</a>
+      <a href="car-cost.html">자동차</a>
+      <a href="medical-tax.html">의료비·실손</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="index.html">홈</a> › 연봉·금융</p>
+      <h1>연봉 실수령액·예적금 이자·대출 상환 계산기</h1>
+      <p>연봉에서 4대보험과 소득세를 빼면 통장에 얼마가 들어올까요. 2026년과 2027년 요율을 각각 적용해 계산하고, 예적금 세후 이자와 대출 상환 방식별 총 이자까지 함께 볼 수 있습니다.</p>
+    </div>
+
+    <section class="panel">
+      <h2>① 연봉 실수령액</h2>
+      <form class="calc" id="salary-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="salary-annual">연봉 (세전)</label>
+            <div class="input-wrap"><input type="number" id="salary-annual" value="5000" min="0" step="100" inputmode="numeric"><span class="unit">만원</span></div>
+            <span class="hint">계약서상 연봉 총액을 넣으세요. 월 급여는 12로 나눠 계산합니다.</span>
+          </div>
+          <div class="field">
+            <label for="salary-year">적용 연도</label>
+            <select id="salary-year">
+              <option value="2027" selected>2027년 (국민연금 10.0%, 장기요양 13.90%)</option>
+              <option value="2026">2026년 (국민연금 9.5%, 장기요양 13.14%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="salary-dependents">부양가족 수 (본인 제외)</label>
+            <div class="input-wrap"><input type="number" id="salary-dependents" value="0" min="0" max="10" step="1"><span class="unit">명</span></div>
+            <span class="hint">배우자·자녀·부모 등 기본공제 대상. 1명당 연 150만원 소득공제.</span>
+          </div>
+          <div class="field">
+            <label for="salary-children">자녀 수 (8세 이상)</label>
+            <div class="input-wrap"><input type="number" id="salary-children" value="0" min="0" max="10" step="1"><span class="unit">명</span></div>
+            <span class="hint">자녀세액공제: 1명 25만원, 2명 55만원, 3명부터 1명당 40만원 추가.</span>
+          </div>
+          <div class="field">
+            <label for="salary-nontax">월 비과세액</label>
+            <div class="input-wrap"><input type="number" id="salary-nontax" value="20" min="0" step="1"><span class="unit">만원</span></div>
+            <span class="hint">식대(월 20만원까지 비과세) 등. 4대보험과 소득세에서 빠집니다.</span>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="salary-standard" checked> 표준세액공제 13만원 적용 (연말정산에서 다른 특별세액공제를 받지 않는 경우)</label>
+        <div class="btn-row">
+          <button class="btn" type="submit">실수령액 계산</button>
+        </div>
+        <div class="result" id="salary-result" aria-live="polite"></div>
+      </form>
+      <p class="note warn">이 계산은 연말정산 구조를 월로 환산한 <strong>근사치</strong>입니다. 실제 회사는 국세청 간이세액표로 매달 원천징수하므로, 부양가족·상여금·각종 수당에 따라 월 공제액이 조금 다를 수 있고 연말정산에서 차액이 정산됩니다.</p>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 중단) -->
+      광고 영역
+    </aside>
+
+    <section class="panel">
+      <h2>② 예·적금 이자 (세후)</h2>
+      <form class="calc" id="dep-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="dep-principal">원금</label>
+            <div class="input-wrap"><input type="number" id="dep-principal" value="1000" min="0" step="10"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="dep-months">기간</label>
+            <div class="input-wrap"><input type="number" id="dep-months" value="12" min="1" max="120" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="field">
+            <label for="dep-rate">연 이자율</label>
+            <div class="input-wrap"><input type="number" id="dep-rate" value="3.5" min="0" max="30" step="0.1"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="dep-compound">이자 방식</label>
+            <select id="dep-compound">
+              <option value="simple" selected>단리 (만기에 이자 한 번)</option>
+              <option value="monthly">월복리 (매달 원금에 이자 합산)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dep-tax">과세 방식</label>
+            <select id="dep-tax">
+              <option value="general" selected>일반 과세 15.4%</option>
+              <option value="low">세금우대 9.5%</option>
+              <option value="none">비과세 0%</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">이자 계산</button></div>
+        <div class="result" id="dep-result" aria-live="polite"></div>
+      </form>
+      <p class="note">이자소득세는 14%, 지방소득세는 그 10%(1.4%)로 합계 15.4%입니다. 1,000만원 · 연 3.5% · 12개월 단리라면 세전 이자 35만원, 세금 53,900원, 세후 이자 29만 6,100원(세후 수령 1,029만 6,100원)이 됩니다. 금융소득이 연 2,000만원을 넘으면 종합과세 대상이 되어 실제 부담은 달라집니다.</p>
+    </section>
+
+    <section class="panel">
+      <h2>③ 대출 상환액</h2>
+      <form class="calc" id="loan-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="loan-principal">대출 금액</label>
+            <div class="input-wrap"><input type="number" id="loan-principal" value="30000" min="0" step="100"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="loan-months">기간</label>
+            <div class="input-wrap"><input type="number" id="loan-months" value="120" min="1" max="600" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="field">
+            <label for="loan-rate">연 이자율</label>
+            <div class="input-wrap"><input type="number" id="loan-rate" value="4.5" min="0" max="30" step="0.1"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="loan-method">상환 방식</label>
+            <select id="loan-method">
+              <option value="equalPayment" selected>원리금균등 (매달 같은 금액)</option>
+              <option value="equalPrincipal">원금균등 (원금은 같게, 이자는 줄어듦)</option>
+              <option value="bullet">만기일시 (이자만 내다가 만기에 원금)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" type="submit">상환액 계산</button></div>
+        <div class="result" id="loan-result" aria-live="polite"></div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <caption>3억원 · 연 4.5% · 10년 기준 상환 방식 비교</caption>
+          <thead><tr><th>방식</th><th class="num">첫 달 납입</th><th class="num">총 이자</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td>원리금균등</td><td class="num">약 310만 9,000원</td><td class="num">약 7,310만원</td><td>매달 부담이 일정해 가계 계획이 쉽습니다.</td></tr>
+            <tr><td>원금균등</td><td class="num">약 362만 5,000원</td><td class="num">약 6,806만원</td><td>초반 부담이 크지만 총 이자가 가장 적습니다.</td></tr>
+            <tr><td>만기일시</td><td class="num">약 112만 5,000원</td><td class="num">약 1억 3,500만원</td><td>매달 이자만 내고 만기에 원금을 갚습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article>
+      <h2>2027년 4대보험, 2026년과 무엇이 달라지나</h2>
+      <p>2027년 근로자 부담은 국민연금이 오르고 건강보험은 그대로입니다. 국민연금 보험료율은 2025년 연금개혁법 통과에 따라 2026년 9.5%에서 2027년 10.0%로 0.5%포인트 오르고, 2033년 13%까지 매년 0.5%포인트씩 인상됩니다. 근로자는 절반인 5.0%를 부담합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>근로자 부담 기준 (월 급여에서 공제되는 비율)</caption>
+          <thead><tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>국민연금</td><td class="num">4.75%</td><td class="num">5.0%</td><td>국민연금법 개정(2025.4.2.)</td></tr>
+            <tr><td>건강보험</td><td class="num">3.595%</td><td class="num">3.595%</td><td>2027년 보험료율 7.19% 동결(건정심 2026.9.8.)</td></tr>
+            <tr><td>장기요양</td><td class="num">건강보험료의 13.14%</td><td class="num">건강보험료의 13.90%</td><td>장기요양위원회 2026.10.30.</td></tr>
+            <tr><td>고용보험</td><td class="num">0.9%</td><td class="num">0.9%</td><td>실업급여 요율 1.8%의 절반</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>월 급여 300만원 기준으로 계산하면 2026년 4대보험 근로자 부담은 약 29만 1,500원이고, 2027년에는 국민연금 7,500원과 장기요양 820원이 늘어 약 29만 9,800원이 됩니다(8,320원 증가). 여기에 소득세와 지방소득세가 더해집니다.</p>
+
+      <h2>소득세는 어떻게 계산되나</h2>
+      <p>급여명세서의 소득세는 회사가 국세청 간이세액표로 원천징수한 금액입니다. 이 계산기는 연말정산 구조를 그대로 따라 연간 세액을 구한 뒤 12로 나눕니다.</p>
+      <ol>
+        <li><strong>총급여</strong> — 연봉에서 비과세액(식대 등)을 뺀 금액</li>
+        <li><strong>근로소득공제</strong> — 총급여 구간별 70%~2%, 한도 2,000만원</li>
+        <li><strong>소득공제</strong> — 기본공제 1명당 150만원 + 근로자가 낸 국민연금·건강·장기요양·고용보험료 전액</li>
+        <li><strong>산출세액</strong> — 과세표준 × 6~45% 누진세율</li>
+        <li><strong>세액공제</strong> — 근로소득세액공제(산출세액 130만원까지 55%, 초과분 30%, 총급여별 한도 74~20만원) + 자녀세액공제 + 표준세액공제 13만원</li>
+        <li><strong>지방소득세</strong> — 소득세의 10%</li>
+      </ol>
+      <p class="note">연봉 5,000만원 · 부양가족 1명 · 자녀 1명(비과세 없음) 기준이면 월 세전 416만 7,000원, 4대보험 약 41만 6,000원, 소득세·지방소득세 약 19만 8,000원, 실수령 약 355만원 수준입니다. 부양가족이 늘거나 연금저축·의료비 공제를 받으면 실제 환급으로 이어질 수 있습니다.</p>
+
+      <h2>예적금 이자, 단리와 복리의 차이</h2>
+      <p>단리는 원금에만 이자가 붙고, 복리는 이자에 다시 이자가 붙습니다. 1,000만원을 연 3.5%로 3년 굴린다면 단리는 세전 이자 105만원, 월복리는 약 110만 5,000원으로 5만 5,000원 차이가 납니다. 기간이 길수록, 금리가 높을수록 격차가 커집니다.</p>
+      <p>이자에는 15.4%의 세금이 붙습니다. 비과세 종합저축(만 65세 이상, 장애인 등)이나 세금우대 상품을 활용하면 실수령액이 달라지므로, 금리가 0.1%포인트 높은 상품보다 <strong>과세 방식이 유리한 상품</strong>이 유리한 경우도 많습니다.</p>
+
+      <h2>대출 상환 방식, 총 이자가 가장 적은 것은</h2>
+      <p>같은 금액·금리·기간이라도 상환 방식에 따라 총 이자가 달라집니다. 원금균등은 갚는 원금이 매달 같아 잔액이 빨리 줄어 총 이자가 가장 적지만, 첫 달 납입액이 큽니다. 원리금균등은 매달 납입액이 같아 계획을 세우기 쉽고, 만기일시는 월 부담이 가장 작은 대신 총 이자가 크게 늘어납니다.</p>
+      <p>3억원을 연 4.5%로 10년 갚는다면 원리금균등 총 이자는 약 7,310만원, 원금균등은 약 6,806만원, 만기일시는 약 1억 3,500만원입니다. 만기일시는 매달 이자만 내므로 원금이 줄지 않아 이자가 줄어들지 않기 때문입니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>연봉에 식대가 포함되어 있으면 어떻게 넣나요?</summary>
+          <p>연봉 총액을 그대로 넣고, 비과세액 칸에 월 식대(최대 20만원)를 넣으세요. 비과세액은 4대보험료와 소득세 계산에서 빠집니다.</p>
+        </details>
+        <details>
+          <summary>국민연금은 연봉이 아무리 높아도 같은 비율인가요?</summary>
+          <p>아닙니다. 기준소득월액 상한선(2026년 7월~2027년 6월 659만원)을 넘으면 상한액에 대해서만 보험료를 냅니다. 이 계산기도 상한과 하한(41만원)을 적용합니다.</p>
+        </details>
+        <details>
+          <summary>성과급·상여금도 4대보험에 포함되나요?</summary>
+          <p>네. 정기 상여금은 보수총액에 포함되어 건강보험·국민연금 산정 기준이 됩니다. 이 계산기는 월 급여를 12로 나눈 값으로 단순화했으므로, 상여금이 몰려 있으면 실제 공제액과 차이가 날 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>대출 중도상환수수료도 계산되나요?</summary>
+          <p>아니요. 이 계산기는 원금·이자만 계산합니다. 중도상환수수료는 금융사별로 다르고 남은 기간에 따라 줄어드니, 대출 약정서를 확인하세요.</p>
+        </details>
+      </div>
+
+      <h2>자료 출처</h2>
+      <ul>
+        <li>보건복지부, 2027년 건강보험료율 7.19% 동결 (건강보험정책심의위원회 2026.9.8.)</li>
+        <li>보건복지부, 2027년 장기요양보험료율 0.9994%(건강보험료 대비 13.90%) (2026.10.30.)</li>
+        <li>「국민연금법」 개정(법률 제20903호) — 2026년 9.5%, 2033년 13%까지 단계 인상</li>
+        <li>「소득세법」 제47조(근로소득공제)·제55조(세율)·제59조(근로소득세액공제)·제59조의2(자녀세액공제)</li>
+        <li>국민건강보험공단 4대사회보험 정보연계센터 모의계산 (2026년 기준)</li>
+      </ul>
+      <ul class="related">
+        <li><a href="2027-holiday.html">📅 2027 공휴일·연차 계산기</a></li>
+        <li><a href="car-cost.html">🚗 자동차 취득세·자동차세</a></li>
+        <li><a href="medical-tax.html">🏥 의료비 세액공제</a></li>
+      </ul>
+    </article>
+
+    <aside class="ad-slot" aria-label="광고 영역">
+      <!-- 광고 슬롯 (본문 하단) -->
+      광고 영역
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>생활계산소</strong>
+      <p style="margin:0">돈과 시간에 관한 생활 계산을 한곳에 모은 무료 도구 모음입니다. 근거 법령과 기준일을 함께 표시합니다.</p>
+    </div>
+    <div>
+      <strong>계산기</strong>
+      <ul>
+        <li><a href="2027-holiday.html">2027년 공휴일·연차</a></li>
+        <li><a href="salary-finance.html">연봉 실수령액·금융</a></li>
+        <li><a href="car-cost.html">자동차 취득세·자동차세</a></li>
+        <li><a href="medical-tax.html">실손보험·의료비</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>안내</strong>
+      <ul>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="sitemap.xml">사이트맵</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 생활계산소. 기준일 2026년 12월 17일.</span>
+    <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+  </div>
+</footer>
+
+<script src="assets/js/salary.js" defer></script>
+</body>
+</html>
